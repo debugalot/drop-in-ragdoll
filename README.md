@@ -169,6 +169,10 @@ setup. Click a knight to hit it, Space knocks everyone over, R makes everyone ge
 collision shapes, right-drag orbits and the wheel zooms. Each knight gets up by itself a moment after
 it comes to rest.
 
+The Godot Asset Library download and GitHub's *Download ZIP* contain only `addons/dropin_ragdoll/`.
+For the demo and the tests, clone [the repository](https://github.com/debugalot/drop-in-ragdoll) or
+get the [itch.io download](https://debugalot.itch.io/drop-in-ragdoll).
+
 ## Tests
 
 ```
