@@ -155,6 +155,22 @@ func _ready() -> void:
 ## Goes limp, thrown with `velocity` (world space, m/s). Returns false when the skeleton is not a
 ## humanoid this ragdoll can read (the error says which bones are missing).
 func go_limp(velocity := Vector3.ZERO) -> bool:
+	if not _spawn(velocity):
+		return false
+	_freeze(get_skeleton())
+	_limp = true
+	_damping = 1.0
+	_wake()
+	set_physics_process(true)
+	_tween_influence(1.0, 0.04)
+	went_limp.emit()
+	return true
+
+
+## Builds the bodies and joints at the pose on screen, moving at `velocity` (plus the owning body's, if
+## inherit_body_velocity). Doesn't make the character limp: go_limp() does that, and an extension that keeps the
+## body powered (Drop-In Active Ragdoll) starts from here too. Returns false when the skeleton can't be read.
+func _spawn(velocity: Vector3) -> bool:
 	var sk := get_skeleton()
 	if sk == null or not is_inside_tree():
 		return false
@@ -170,7 +186,6 @@ func go_limp(velocity := Vector3.ZERO) -> bool:
 			velocity += (owner_body as CharacterBody3D).velocity
 		elif owner_body is RigidBody3D:
 			velocity += (owner_body as RigidBody3D).linear_velocity
-	_freeze(sk)
 	_root = Node3D.new()
 	_root.name = "RagdollBodies"
 	_root.top_level = true
@@ -210,14 +225,8 @@ func go_limp(velocity := Vector3.ZERO) -> bool:
 		var parent: String = _parent_of(part)
 		if parent != "":
 			_joint(sk, part, parent)
-	_limp = true
 	var sc := sk.global_basis.get_scale()
 	_body_size = _u * (sc.x + sc.y + sc.z) / 3.0 / 0.6
-	_damping = 1.0
-	_wake()
-	set_physics_process(true)
-	_tween_influence(1.0, 0.04)
-	went_limp.emit()
 	return true
 
 
