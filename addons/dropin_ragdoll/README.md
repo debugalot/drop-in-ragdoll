@@ -191,6 +191,8 @@ and get-up loop. The exit code is 0 when everything passes.
 
 If Drop-In Ragdoll saved you time or a headache, consider [buying me a coffee on Ko-fi](https://ko-fi.com/debugalot) or checking out more Godot tools on [ExcaliBug](https://excalibug.com).
 
+**Get new add-ons first:** one email when there's a new Godot add-on, a big update or a sale. [Sign up on ExcaliBug](https://excalibug.com/subscribe/?from=readme).
+
 ## Credits
 
 Demo model: [KayKit Character Pack: Adventurers](https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0)
